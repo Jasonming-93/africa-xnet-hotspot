@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.et.hotspot.mapper.RewardMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.et.hotspot.entity.Reward">
+        insert into reward (user_id, point, free_trial_count, create_at)
+        values (#{userId}, #{point}, #{freeTrialCount}, #{createAt, jdbcType=TIMESTAMP})
+    </insert>
+
+    <select id="getRewardByUserId" resultType="com.et.hotspot.entity.Reward">
+        select * from reward where user_id = #{userId}
+    </select>
+    <update id="update" parameterType="com.et.hotspot.entity.Reward">
+        update reward
+        <set>
+            <if test="point != null">
+                point = #{point},
+            </if>
+            <if test="freeTrialCount != null">
+                free_trial_count = #{freeTrialCount},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.et.hotspot.mapper.UserMapper">
+    <select id="getUserById" parameterType="int" resultType="com.et.hotspot.entity.User">
+        select * from user where id = #{id}
+    </select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.et.hotspot.entity.User">
+        insert into user (uni_name, user_name, phone_number, password, email, address, invite_code, mac, ip, sync_mkt, is_register, create_at, update_at)
+        values (#{uniName}, #{userName}, #{phoneNumber}, #{password}, #{email}, #{address}, #{inviteCode}, #{mac}, #{ip}, #{syncMkt}, #{isRegister},
+        #{createAt, jdbcType= TIMESTAMP}, #{updateAt, jdbcType= TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" useGeneratedKeys="true" keyProperty="id" parameterType="com.et.hotspot.entity.User">
+        insert into user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="uniName != null">
+                uni_name,
+            </if>
+            <if test="userName != null">
+                user_name,
+            </if>
+            <if test="phoneNumber != null">
+                phone_number,
+            </if>
+            <if test="password != null">
+                password,
+            </if>
+            <if test="mac != null">
+                mac,
+            </if>
+            <if test="email != null">
+                email,
+            </if>
+            <if test="ip != null">
+                ip,
+            </if>
+            <if test="address != null">
+                address,
+            </if>
+            <if test="inviteCode != null">
+                invite_code,
+            </if>
+            <if test="syncMkt != null">
+                sync_mkt,
+            </if>
+            <if test="syncMktError != null">
+                sync_mkt_error,
+            </if>
+            <if test="syncMktCount != null">
+                sync_mkt_count,
+            </if>
+            <if test="isRegister != null">
+                is_register,
+            </if>
+            <if test="lastLoginAt != null">
+                last_login_at,
+            </if>
+            <if test="createAt != null">
+                create_at,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="uniName != null">
+                #{uniName},
+            </if>
+            <if test="userName != null">
+                #{userName},
+            </if>
+            <if test="phoneNumber != null">
+                #{phoneNumber},
+            </if>
+            <if test="password != null">
+                #{password},
+            </if>
+            <if test="mac != null">
+                #{mac},
+            </if>
+            <if test="email != null">
+                #{email},
+            </if>
+            <if test="ip != null">
+                #{ip},
+            </if>
+            <if test="address != null">
+                #{address},
+            </if>
+            <if test="inviteCode != null">
+                #{inviteCode},
+            </if>
+            <if test="syncMkt != null">
+                #{syncMkt},
+            </if>
+            <if test="syncMktError != null">
+                #{syncMktError},
+            </if>
+            <if test="syncMktCount != null">
+                #{syncMktCount},
+            </if>
+            <if test="isRegister != null">
+                #{isRegister},
+            </if>
+            <if test="lastLoginAt != null">
+                #{lastLoginAt},
+            </if>
+            <if test="createAt != null">
+                #{createAt},
+            </if>
+        </trim>
+    </insert>
+
+    <select id="getUserByUniName" parameterType="String" resultType="com.et.hotspot.entity.User">
+        select * from user where uni_name = #{uniName}
+    </select>
+<!--    <select id="getUserByPhoneNumber" parameterType="String" resultType="com.et.hotspot.entity.User">-->
+<!--        select * from user where phone_number = #{phoneNumber}-->
+<!--    </select>-->
+    <select id="getUserByInviteCode" parameterType="String" resultType="com.et.hotspot.entity.User">
+        select * from user where invite_code = #{inviteCode}
+    </select>
+
+    <select id="getByUniNameAndPwd" parameterType="String" resultType="com.et.hotspot.entity.User">
+        select * from user where uni_name = #{uniName} and password = #{password}
+    </select>
+    <update id="updateSyncMkt" parameterType="com.et.hotspot.entity.User">
+        update user
+        <set>
+            <if test="syncMkt != null">
+                sync_mkt = #{syncMkt},
+            </if>
+            <if test="syncMktError != null">
+                sync_mkt_error = #{syncMktError},
+            </if>
+            <if test="syncMktCount != null">
+                sync_mkt_count = #{syncMktCount},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+    <update id="update" parameterType="com.et.hotspot.entity.User">
+        update user
+        <set>
+            <if test="password != null">
+                password = #{password},
+            </if>
+            <if test="mac != null">
+                mac = #{mac},
+            </if>
+            <if test="ip != null">
+                ip = #{ip},
+            </if>
+            <if test="lastLoginAt != null">
+                last_login_at = #{lastLoginAt},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="getSyncMktFailed" parameterType="String" resultType="com.et.hotspot.entity.User">
+        select * from user where sync_mkt = 2 and sync_mkt_count <![CDATA[ < ]]> 3 and update_at <![CDATA[ >= ]]>
+        #{createAt}
+    </select>
+    <select id="getNewUserCount" resultType="Integer">
+        select count(1) from user where create_at <![CDATA[ >= ]]> #{beginAt} and create_at <![CDATA[ < ]]> #{endAt}
+    </select>
+
+    <select id="getUserList" resultType="com.et.hotspot.entity.User">
+        select * from user
+        <where>
+            <if test="userName !=null and userName != ''">
+                user_name = #{userName}
+            </if>
+            <if test="phoneNumber !=null and phoneNumber != ''">
+                and phone_number = #{phoneNumber}
+            </if>
+            <if test="beginAt !=null">
+                and create_at <![CDATA[ >= ]]> #{beginAt}
+            </if>
+            <if test="endAt !=null">
+                and create_at <![CDATA[ < ]]> #{endAt}
+            </if>
+            order by create_at desc
+        </where>
+    </select>
+</mapper>

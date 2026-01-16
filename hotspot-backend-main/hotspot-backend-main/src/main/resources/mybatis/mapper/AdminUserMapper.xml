@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.et.hotspot.mapper.AdminUserMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.et.hotspot.entity.AdminUser">
+        insert into admin_user (name, password, phone_number, role_id, email, description, status, last_login_at,
+        create_at, update_at)
+        values (#{name}, #{password}, #{phoneNumber}, #{roleId}, #{email}, #{description}, #{status},
+        #{lastLoginAt, jdbcType= TIMESTAMP}, #{createAt, jdbcType= TIMESTAMP}, #{updateAt, jdbcType= TIMESTAMP})
+    </insert>
+    <select id="getAdminUserByName" parameterType="String" resultType="com.et.hotspot.entity.AdminUser">
+        select * from admin_user where name = #{name} and status = 1
+    </select>
+    <select id="getByNameAndPassword" resultType="com.et.hotspot.entity.AdminUser">
+        select * from admin_user where name = #{name} and password = #{password} and status = 1
+    </select>
+
+</mapper>

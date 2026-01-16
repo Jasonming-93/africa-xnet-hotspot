@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.et.hotspot.mapper.DailyStatMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.et.hotspot.entity.DailyStat">
+        insert into daily_stat (stat_date, revenue, new_user_count, active_user_count_min, active_user_count_max,
+        sub_total_count, sub_init_count, sub_call_succ_count, sub_call_failed_count, sub_pay_succ_count,
+        sub_pay_failed_count, profile_sync_mkt_failed_count, login_sync_mkt_failed_count, rx_bit_min, rx_bit_max,
+        tx_bit_min, tx_bit_max, create_at)
+        values (#{statDate, jdbcType=DATE}, #{revenue}, #{newUserCount}, #{activeUserCountMin}, #{activeUserCountMax},
+        #{subTotalCount}, #{subInitCount}, #{subCallSuccCount}, #{subCallFailedCount}, #{subPaySuccCount},
+        #{subPayFailedCount}, #{profileSyncMktFailedCount}, #{loginSyncMktFailedCount}, #{rxBitMin},
+        #{rxBitMax}, #{txBitMin}, #{txBitMax}, #{createAt, jdbcType=TIMESTAMP})
+    </insert>
+    <select id="getDailyStatList" resultType="com.et.hotspot.entity.DailyStat">
+        select * from daily_stat where stat_date <![CDATA[ >= ]]> #{beginAt}  and stat_date <![CDATA[ < ]]> #{endAt}
+    </select>
+
+    <select id="getDailyStatByStatDate" resultType="com.et.hotspot.entity.DailyStat">
+        select * from daily_stat where stat_date = #{statDate}
+    </select>
+
+    <delete id="deleteByStatDate">
+        delete from daily_stat where stat_date = #{statDate}
+    </delete>
+</mapper>

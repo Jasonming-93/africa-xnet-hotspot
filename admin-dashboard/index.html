@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ET Net Hotspot - 管理后台</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>🌐 ET Net</h1>
+                <p>管理后台</p>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <span class="icon">📊</span>
+                    <span>仪表盘</span>
+                </a>
+                <a href="#" class="nav-item" data-page="users">
+                    <span class="icon">👥</span>
+                    <span>用户管理</span>
+                </a>
+                <a href="#" class="nav-item" data-page="payments">
+                    <span class="icon">💰</span>
+                    <span>支付记录</span>
+                </a>
+                <a href="#" class="nav-item" data-page="stats">
+                    <span class="icon">📈</span>
+                    <span>数据统计</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <span class="icon">⚙️</span>
+                    <span>系统设置</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar">👤</div>
+                    <div class="info">
+                        <p class="name">管理员</p>
+                        <p class="role">Admin</p>
+                    </div>
+                </div>
+                <button class="logout-btn">退出登录</button>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2 id="page-title">仪表盘</h2>
+                <div class="header-actions">
+                    <button class="refresh-btn">🔄 刷新数据</button>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- 仪表盘页面 -->
+                <div id="dashboard-page" class="page active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <p class="stat-label">总用户数</p>
+                                <p class="stat-value" id="total-users">-</p>
+                                <p class="stat-change">+12% 本月</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-info">
+                                <p class="stat-label">总收入</p>
+                                <p class="stat-value" id="total-revenue">-</p>
+                                <p class="stat-change">+8% 本月</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📱</div>
+                            <div class="stat-info">
+                                <p class="stat-label">在线设备</p>
+                                <p class="stat-value" id="online-devices">-</p>
+                                <p class="stat-change">实时数据</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-info">
+                                <p class="stat-label">今日订单</p>
+                                <p class="stat-value" id="today-orders">-</p>
+                                <p class="stat-change">+15% 昨日</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-section">
+                        <div class="chart-card">
+                            <h3>收入趋势</h3>
+                            <div class="chart-placeholder">
+                                <p>📈 收入趋势图表</p>
+                                <p class="note">连接后端API后将显示实时数据</p>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>用户增长</h3>
+                            <div class="chart-placeholder">
+                                <p>📊 用户增长图表</p>
+                                <p class="note">连接后端API后将显示实时数据</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 用户管理页面 -->
+                <div id="users-page" class="page">
+                    <div class="page-header">
+                        <h3>用户列表</h3>
+                        <div class="search-box">
+                            <input type="text" placeholder="搜索用户..." id="user-search">
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>手机号</th>
+                                    <th>姓名</th>
+                                    <th>积分</th>
+                                    <th>注册时间</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <tr>
+                                    <td colspan="7" class="no-data">
+                                        <p>⚠️ 需要连接后端API</p>
+                                        <p class="note">后端API: POST /admin/userList</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 支付记录页面 -->
+                <div id="payments-page" class="page">
+                    <div class="page-header">
+                        <h3>支付记录</h3>
+                        <div class="filter-group">
+                            <select id="payment-status-filter">
+                                <option value="">全部状态</option>
+                                <option value="success">成功</option>
+                                <option value="pending">待处理</option>
+                                <option value="failed">失败</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>订单ID</th>
+                                    <th>用户</th>
+                                    <th>套餐</th>
+                                    <th>金额</th>
+                                    <th>支付方式</th>
+                                    <th>状态</th>
+                                    <th>时间</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="payments-table-body">
+                                <tr>
+                                    <td colspan="8" class="no-data">
+                                        <p>⚠️ 需要连接后端API</p>
+                                        <p class="note">后端API: POST /admin/paymentList</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 数据统计页面 -->
+                <div id="stats-page" class="page">
+                    <div class="page-header">
+                        <h3>数据统计</h3>
+                        <div class="date-range">
+                            <input type="date" id="start-date">
+                            <span>至</span>
+                            <input type="date" id="end-date">
+                            <button class="btn-primary">查询</button>
+                        </div>
+                    </div>
+                    <div class="stats-content">
+                        <div class="stat-section">
+                            <h4>每日统计</h4>
+                            <div class="stat-placeholder">
+                                <p>📅 每日统计数据</p>
+                                <p class="note">后端API: POST /admin/dailyStatList</p>
+                            </div>
+                        </div>
+                        <div class="stat-section">
+                            <h4>实时统计</h4>
+                            <div class="stat-placeholder">
+                                <p>⏱️ 实时统计数据</p>
+                                <p class="note">后端API: POST /admin/realtimeStatList</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 系统设置页面 -->
+                <div id="settings-page" class="page">
+                    <div class="page-header">
+                        <h3>系统设置</h3>
+                    </div>
+                    <div class="settings-content">
+                        <div class="setting-section">
+                            <h4>免费试用设置</h4>
+                            <div class="form-group">
+                                <label>试用时长(小时)</label>
+                                <input type="number" value="24" id="trial-duration">
+                            </div>
+                            <div class="form-group">
+                                <label>是否启用</label>
+                                <label class="switch">
+                                    <input type="checkbox" checked id="trial-enabled">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <button class="btn-primary">保存设置</button>
+                            <p class="note">后端API: POST /admin/updateFreeTrial</p>
+                        </div>
+                        <div class="setting-section">
+                            <h4>MikroTik同步</h4>
+                            <div class="sync-status">
+                                <p>同步错误列表</p>
+                                <button class="btn-secondary">查看错误</button>
+                                <p class="note">后端API: POST /admin/syncMktErrorList</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

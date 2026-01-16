@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.et.hotspot.mapper.TotalStatMapper">
+    <select id="getTotalStat" resultType="com.et.hotspot.entity.TotalStat">
+        select * from total_stat limit 1;
+    </select>
+    <update id="updateTotalStat" parameterType="com.et.hotspot.entity.TotalStat">
+        update total_stat
+        <set>
+            <if test="revenue != null">
+                revenue = #{revenue},
+            </if>
+            <if test="userCount != null">
+                user_count = #{userCount},
+            </if>
+            <if test="subPaidCount != null">
+                sub_paid_count = #{subPaidCount},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+</mapper>

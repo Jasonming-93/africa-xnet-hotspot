@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.et.hotspot.mapper.SubscriptionMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.et.hotspot.entity.Subscription">
+        insert into subscription (user_id, product_id, pay_phone_number, mac, devices, ip, ap, status, profile_sync_mkt, profile_sync_mkt_error, login_sync_mkt, login_sync_mkt_error, create_at, update_at)
+        values (#{userId}, #{productId}, #{payPhoneNumber}, #{mac}, #{devices}, #{ip}, #{ap}, #{status}, #{profileSyncMkt}, #{profileSyncMktError}, #{loginSyncMkt}, #{loginSyncMktError}, #{createAt, jdbcType=TIMESTAMP}, #{updateAt, jdbcType=TIMESTAMP})
+    </insert>
+    <insert id="insertSelective" useGeneratedKeys="true" keyProperty="id" parameterType="com.et.hotspot.entity.Subscription">
+        insert into subscription
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">
+                user_id,
+            </if>
+            <if test="productId != null">
+                product_id,
+            </if>
+            <if test="payPhoneNumber != null">
+                pay_phone_number,
+            </if>
+            <if test="mac != null">
+                mac,
+            </if>
+            <if test="devices != null">
+                devices,
+            </if>
+            <if test="ip != null">
+                ip,
+            </if>
+            <if test="ap != null">
+                ap,
+            </if>
+            <if test="status != null">
+                status,
+            </if>
+            <if test="profileSyncMkt != null">
+                profile_sync_mkt,
+            </if>
+            <if test="profileSyncMktError != null">
+                profile_sync_mkt_error,
+            </if>
+            <if test="profileSyncMktCount != null">
+                profile_sync_mkt_count,
+            </if>
+            <if test="loginSyncMkt != null">
+                login_sync_mkt,
+            </if>
+            <if test="loginSyncMktError != null">
+                login_sync_mkt_error,
+            </if>
+            <if test="loginSyncMktCount != null">
+                login_sync_mkt_count,
+            </if>
+            <if test="effectiveAt != null">
+                effective_at,
+            </if>
+            <if test="expireAt != null">
+                expire_at,
+            </if>
+            <if test="createAt != null">
+                create_at,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">
+                #{userId},
+            </if>
+            <if test="productId != null">
+                #{productId},
+            </if>
+            <if test="payPhoneNumber != null">
+                #{payPhoneNumber},
+            </if>
+            <if test="mac != null">
+                #{mac},
+            </if>
+            <if test="devices != null">
+                #{devices},
+            </if>
+            <if test="ip != null">
+                #{ip},
+            </if>
+            <if test="ap != null">
+                #{ap},
+            </if>
+            <if test="status != null">
+                #{status},
+            </if>
+            <if test="profileSyncMkt != null">
+                #{profileSyncMkt},
+            </if>
+            <if test="profileSyncMktError != null">
+                #{profileSyncMktError},
+            </if>
+            <if test="profileSyncMktCount != null">
+                #{profileSyncMktCount},
+            </if>
+            <if test="loginSyncMkt != null">
+                #{loginSyncMkt},
+            </if>
+            <if test="loginSyncMktError != null">
+                #{loginSyncMktError},
+            </if>
+            <if test="loginSyncMktCount != null">
+                #{loginSyncMktCount},
+            </if>
+            <if test="effectiveAt != null">
+                #{effectiveAt},
+            </if>
+            <if test="expireAt != null">
+                #{expireAt},
+            </if>
+            <if test="createAt != null">
+                #{createAt},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateAfterPay" parameterType="com.et.hotspot.entity.Subscription">
+        update subscription
+        <set>
+            <if test="profileSyncMktError != null">
+                profile_sync_mkt_error = #{profileSyncMktError},
+            </if>
+            <if test="profileSyncMkt != null">
+                profile_sync_mkt = #{profileSyncMkt},
+            </if>
+            <if test="profileSyncMktCount != null">
+                profile_sync_mkt_count = #{profileSyncMktCount},
+            </if>
+            <if test="loginSyncMktError != null">
+                login_sync_mkt_error = #{loginSyncMktError},
+            </if>
+            <if test="loginSyncMkt != null">
+                login_sync_mkt = #{loginSyncMkt},
+            </if>
+            <if test="loginSyncMktCount != null">
+                login_sync_mkt_count = #{loginSyncMktCount},
+            </if>
+            <if test="effectiveAt != null">
+                effective_at = #{effectiveAt},
+            </if>
+            <if test="expireAt != null">
+                expire_at = #{expireAt},
+            </if>
+            <if test="loginAt != null">
+                login_at = #{loginAt},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <update id="updateMacAndIp" parameterType="com.et.hotspot.entity.Subscription">
+        update subscription
+        <set>
+            <if test="mac != null">
+                mac = #{mac},
+            </if>
+            <if test="ip != null">
+                ip = #{ip},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="getSubscriptionById" parameterType="int" resultType="com.et.hotspot.entity.Subscription">
+        select * from subscription where id = #{id}
+    </select>
+
+    <select id="getProfileSyncMktFailed" parameterType="Date" resultType="com.et.hotspot.entity.Subscription">
+        select * from subscription where status = 1 and profile_sync_mkt != 1 and profile_sync_mkt_count <![CDATA[ < ]]> 3 and create_at <![CDATA[ >= ]]> #{createAt} limit 50
+    </select>
+
+    <select id="getLoginSyncMktFailed" parameterType="Date" resultType="com.et.hotspot.entity.Subscription">
+        select * from subscription where status = 1 and login_sync_mkt != 1 and profile_sync_mkt = 1 and login_sync_mkt_count <![CDATA[ < ]]> 3 and create_at <![CDATA[ >= ]]> #{createAt} limit 50
+    </select>
+
+    <select id="countSubscriptionByCond" resultType="int">
+        select count(1) from subscription where status = #{status} and product_id = #{productId} and create_at <![CDATA[ >= ]]> #{beginAt}  and create_at <![CDATA[ < ]]> #{endAt}
+    </select>
+
+    <select id="countProfileSyncFailed" resultType="int">
+        select count(1) from subscription where status = 1 and product_id = #{productId} and profile_sync_mkt != 1 and create_at <![CDATA[ >= ]]> #{beginAt}  and create_at <![CDATA[ < ]]> #{endAt}
+    </select>
+    <select id="countLoginSyncFailed" resultType="int">
+        select count(1) from subscription where status = 1 and product_id = #{productId} and login_sync_mkt != 1 and create_at <![CDATA[ >= ]]> #{beginAt}  and create_at <![CDATA[ < ]]> #{endAt}
+    </select>
+
+    <select id="getProfileNoSyncMkt" parameterType="Date" resultType="com.et.hotspot.entity.Subscription">
+        select * from subscription where status = 1 and profile_sync_mkt = 0 and profile_sync_mkt_count <![CDATA[ < ]]> 3 and create_at <![CDATA[ >= ]]> #{createAt} and update_at <![CDATA[ < ]]> #{updateAt} limit 500
+    </select>
+
+    <select id="getLoginNoSyncMkt" parameterType="Date" resultType="com.et.hotspot.entity.Subscription">
+        select * from subscription where status = 1 and login_sync_mkt = 0 and login_sync_mkt_count <![CDATA[ < ]]> 3 and create_at <![CDATA[ >= ]]> #{createAt} and update_at <![CDATA[ < ]]> #{updateAt} limit 500
+    </select>
+    <select id="getEffectiveSubByUserId" resultType="com.et.hotspot.entity.Subscription">
+        select * from subscription where status = 1 and user_id = #{userId} and expire_at <![CDATA[ > ]]> #{expireAt}
+    </select>
+
+    <select id="getExpireSubList" parameterType="Date" resultType="com.et.hotspot.entity.Subscription">
+        select * from subscription where status = 1 and expire_at <![CDATA[ >= ]]> #{beginAt} and expire_at <![CDATA[ < ]]> #{endAt}
+    </select>
+
+    <select id="getSyncMktErrorByCond" resultType="com.et.hotspot.entity.Subscription">
+        select * from subscription
+        <where>
+            status = 1 and (login_sync_mkt <![CDATA[<>]]> 1 or profile_sync_mkt <![CDATA[<>]]> 1)
+            <if test="receiptNumber !=null and receiptNumber != ''">
+                and mpesa_receipt_number = #{receiptNumber}
+            </if>
+            <if test="productId !=null">
+                and product_id = #{productId}
+            </if>
+            <if test="phoneNumber !=null and phoneNumber != ''">
+                and phone_number = #{phoneNumber}
+            </if>
+            <if test="beginAt !=null">
+                and create_at <![CDATA[ >= ]]> #{beginAt}
+            </if>
+            <if test="endAt !=null">
+                and create_at <![CDATA[ < ]]> #{endAt}
+            </if>
+            order by create_at desc
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.et.hotspot.mapper.ProductMapper">
+    <resultMap id="PackageResultMap" type="com.et.hotspot.entity.Product">
+        <id column="id" jdbcType="INTEGER" property="id" />
+        <result column="title" jdbcType="VARCHAR" property="title" />
+        <result column="product_type" jdbcType="INTEGER" property="productType" />
+        <result column="device_count" jdbcType="INTEGER" property="deviceCount" />
+        <result column="quantity" jdbcType="INTEGER" property="quantity" />
+        <result column="unit" jdbcType="INTEGER" property="unit" />
+        <result column="fee" jdbcType="INTEGER" property="fee" />
+        <result column="description" jdbcType="VARCHAR" property="description" />
+        <result column="sort" jdbcType="INTEGER" property="sort" />
+        <result column="status" jdbcType="INTEGER" property="status" />
+    </resultMap>
+    <select id="getDisplayProduct" resultType="com.et.hotspot.entity.Product">
+        select * from product where status = 1
+    </select>
+
+    <select id="getAllProduct" resultType="com.et.hotspot.entity.Product">
+        select * from product
+    </select>
+
+    <select id="getProductById" resultType="com.et.hotspot.entity.Product">
+        select * from product where id = #{id}
+    </select>
+</mapper>

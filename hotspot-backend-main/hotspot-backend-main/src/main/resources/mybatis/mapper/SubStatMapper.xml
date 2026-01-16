@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.et.hotspot.mapper.SubStatMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.et.hotspot.entity.SubStat">
+        insert into sub_stat (stat_date, revenue, product_id, product_title, product_fee,
+        total_count, init_count, call_succ_count, call_failed_count, pay_succ_count,
+        pay_failed_count, profile_sync_mkt_failed_count, login_sync_mkt_failed_count, create_at)
+        values (#{statDate, jdbcType=DATE}, #{revenue}, #{productId}, #{productTitle}, #{productFee},
+        #{totalCount}, #{initCount}, #{callSuccCount}, #{callFailedCount}, #{paySuccCount},
+        #{payFailedCount}, #{profileSyncMktFailedCount}, #{loginSyncMktFailedCount}, #{createAt, jdbcType=TIMESTAMP})
+    </insert>
+<!--    <select id="getSubStatList" resultType="com.et.hotspot.entity.SubStat">-->
+<!--        select * from sub_stat-->
+<!--    </select>-->
+    <delete id="deleteByStatDate">
+        delete from sub_stat where stat_date = #{statDate}
+    </delete>
+</mapper>

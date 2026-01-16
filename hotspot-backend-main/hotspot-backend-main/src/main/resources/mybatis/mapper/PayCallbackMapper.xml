@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.et.hotspot.mapper.PayCallbackMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id"  parameterType="com.et.hotspot.entity.PayCallback">
+        insert into
+        pay_callback (merchant_request_id, checkout_request_id, result_code, callback_metadata, create_at)
+        values
+        ( #{merchantRequestId} , #{checkoutRequestId} , #{resultCode}, #{callbackMetadata}, #{createAt, jdbcType= TIMESTAMP})
+    </insert>
+    <select id="getPayCallbackByCheckoutRequestId" parameterType="String" resultType="com.et.hotspot.entity.PayCallback">
+        select * from pay_callback where checkout_request_id = #{checkoutRequestId}
+    </select>
+
+    <select id="countByCheckoutRequestId" parameterType="String" resultType="Integer">
+        select count(1) from pay_callback where checkout_request_id = #{checkoutRequestId}
+    </select>
+</mapper>

@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.et.hotspot.mapper.PaymentMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.et.hotspot.entity.Payment">
+        insert into
+        payment(user_id, phone_number, subscription_id, product_id, amount, point, response_code, merchant_request_id,
+        checkout_request_id, mpesa_receipt_number, transaction_date, status, create_at, update_at)
+        values
+        ( #{userId} , #{phoneNumber} , #{subscriptionId}, #{productId} , #{amount}, #{point},
+        #{responseCode},#{merchantRequestId},
+        #{checkoutRequestId} , #{mpesaReceiptNumber}, #{transactionDate}, #{status}, #{createAt, jdbcType= TIMESTAMP},
+        #{updateAt, jdbcType= TIMESTAMP})
+    </insert>
+
+    <insert id="insertSelective" useGeneratedKeys="true" keyProperty="id" parameterType="com.et.hotspot.entity.Payment">
+        insert into payment
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">
+                user_id,
+            </if>
+            <if test="phoneNumber != null">
+                phone_number,
+            </if>
+            <if test="subscriptionId != null">
+                subscription_id,
+            </if>
+            <if test="productId != null">
+                product_id,
+            </if>
+            <if test="amount != null">
+                amount,
+            </if>
+            <if test="point != null">
+                point,
+            </if>
+            <if test="responseCode != null">
+                response_code,
+            </if>
+            <if test="errorMsg != null">
+                error_msg,
+            </if>
+            <if test="merchantRequestId != null">
+                merchant_request_id,
+            </if>
+            <if test="checkoutRequestId != null">
+                checkout_request_id,
+            </if>
+            <if test="mpesaReceiptNumber != null">
+                mpesa_receipt_number,
+            </if>
+            <if test="transactionDate != null">
+                transaction_date,
+            </if>
+            <if test="status != null">
+                status,
+            </if>
+            <if test="updateStatusMethod != null">
+                update_status_method,
+            </if>
+            <if test="cbResultCode != null">
+                cb_result_code,
+            </if>
+            <if test="cbErrorMsg != null">
+                cb_error_msg,
+            </if>
+            <if test="cbAmount != null">
+                cb_amount,
+            </if>
+            <if test="createAt != null">
+                create_at,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">
+                #{userId},
+            </if>
+            <if test="phoneNumber != null">
+                #{phoneNumber},
+            </if>
+            <if test="subscriptionId != null">
+                #{subscriptionId},
+            </if>
+            <if test="productId != null">
+                #{productId},
+            </if>
+            <if test="amount != null">
+                #{amount},
+            </if>
+            <if test="point != null">
+                #{point},
+            </if>
+            <if test="responseCode != null">
+                #{responseCode},
+            </if>
+            <if test="errorMsg != null">
+                #{errorMsg},
+            </if>
+            <if test="merchantRequestId != null">
+                #{merchantRequestId},
+            </if>
+            <if test="checkoutRequestId != null">
+                #{checkoutRequestId},
+            </if>
+            <if test="mpesaReceiptNumber != null">
+                #{mpesaReceiptNumber},
+            </if>
+            <if test="transactionDate != null">
+                #{transactionDate},
+            </if>
+            <if test="status != null">
+                #{status},
+            </if>
+            <if test="updateStatusMethod != null">
+                #{updateStatusMethod},
+            </if>
+            <if test="cbResultCode != null">
+                #{cbResultCode},
+            </if>
+            <if test="cbErrorMsg != null">
+                #{cbErrorMsg},
+            </if>
+            <if test="cbAmount != null">
+                #{cbAmount},
+            </if>
+            <if test="createAt != null">
+                #{createAt},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateAfterPay" parameterType="com.et.hotspot.entity.Payment">
+        update payment
+        <set>
+            <if test="merchantRequestId != null">
+                merchant_request_id = #{merchantRequestId},
+            </if>
+            <if test="checkoutRequestId != null">
+                checkout_request_id = #{checkoutRequestId},
+            </if>
+            <if test="responseCode != null">
+                response_code = #{responseCode},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="updateStatusMethod != null">
+                update_status_method = #{updateStatusMethod},
+            </if>
+            <if test="errorMsg != null">
+                error_msg = #{errorMsg},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <update id="updateCallback" parameterType="com.et.hotspot.entity.Payment">
+        update payment
+        <set>
+            <if test="mpesaReceiptNumber != null">
+                mpesa_receipt_number = #{mpesaReceiptNumber},
+            </if>
+            <if test="transactionDate != null">
+                transaction_date = #{transactionDate, jdbcType= TIMESTAMP},
+            </if>
+            <if test="cbResultCode != null">
+                cb_result_code = #{cbResultCode},
+            </if>
+            <if test="cbAmount != null">
+                cb_amount = #{cbAmount},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="updateStatusMethod != null">
+                update_status_method = #{updateStatusMethod},
+            </if>
+            <if test="cbErrorMsg != null">
+                cb_error_msg = #{cbErrorMsg},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="getPaymentByCheckoutRequestId" parameterType="String" resultType="com.et.hotspot.entity.Payment">
+        select * from payment where checkout_request_id = #{checkoutRequestId}
+    </select>
+    <select id="getPaymentById" parameterType="int" resultType="com.et.hotspot.entity.Payment">
+        select * from payment where id = #{id}
+    </select>
+
+    <select id="countPaymentByCond" resultType="int">
+        select count(1) from payment where status = #{status} and product_id = #{productId} and create_at
+        <![CDATA[ >= ]]> #{beginAt} and create_at <![CDATA[ < ]]> #{endAt}
+    </select>
+
+    <select id="calRevenueByCond" resultType="int">
+        select sum(amount) as revenue from payment where status = #{status} and product_id = #{productId} and create_at
+        <![CDATA[ >= ]]> #{beginAt} and create_at <![CDATA[ < ]]> #{endAt}
+    </select>
+
+    <select id="getPaymentByCond" resultType="com.et.hotspot.entity.Payment">
+        select * from payment
+        <where>
+            <if test="receiptNumber !=null and receiptNumber != ''">
+                mpesa_receipt_number = #{receiptNumber}
+            </if>
+            <if test="productId !=null">
+                and product_id = #{productId}
+            </if>
+            <if test="phoneNumber !=null and phoneNumber != ''">
+                and phone_number = #{phoneNumber}
+            </if>
+            <if test="status !=null">
+                and status = #{status}
+            </if>
+            <if test="beginAt !=null">
+                and create_at <![CDATA[ >= ]]> #{beginAt}
+            </if>
+            <if test="endAt !=null">
+                and create_at <![CDATA[ < ]]> #{endAt}
+            </if>
+            order by create_at desc
+        </where>
+    </select>
+
+</mapper>

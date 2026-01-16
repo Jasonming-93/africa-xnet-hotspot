@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.et.hotspot.mapper.SmsCodeMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.et.hotspot.entity.SmsCode">
+        insert into sms_code (status_code, phone_number, code, error_msg, expire_at, create_at)
+        values (#{statusCode}, #{phoneNumber}, #{code}, #{errorMsg}, #{expireAt, jdbcType=TIMESTAMP}, #{createAt, jdbcType=TIMESTAMP})
+    </insert>
+
+    <select id="getByCode" resultType="com.et.hotspot.entity.SmsCode">
+        select * from sms_code where code = #{code} and create_at <![CDATA[ > ]]> #{createAt}
+    </select>
+
+</mapper>

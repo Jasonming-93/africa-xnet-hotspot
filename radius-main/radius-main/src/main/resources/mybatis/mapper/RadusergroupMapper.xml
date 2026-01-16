@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.et.radius.mapper.RadusergroupMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.et.radius.entity.Radusergroup" >
+        insert into radusergroup (username, groupname, priority)
+        values (#{username}, #{groupname}, #{priority})
+    </insert>
+    <delete id="deleteRadUserGroup" parameterType="String">
+        delete from radusergroup where username = #{userName}
+    </delete>
+</mapper>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.et.hotspot.mapper.RealtimeStatMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.et.hotspot.entity.RealtimeStat">
+        insert into realtime_stat (active_user_count, rx_bit, rx_packet, tx_bit, tx_packet,
+        tx_queue_drop, fp_rx_bit, fp_rx_packet, fp_tx_bit, fp_tx_packet,
+        api_connect_count, create_at)
+        values (#{activeUserCount}, #{rxBit}, #{rxPacket}, #{txBit}, #{txPacket},
+        #{txQueueDrop}, #{fpRxBit}, #{fpRxPacket}, #{fpTxBit}, #{fpTxPacket},
+        #{apiConnectCount}, #{createAt, jdbcType=TIMESTAMP})
+    </insert>
+    <select id="filterRealtimeStat" resultType="com.et.hotspot.dto.RealtimeFilterData">
+        select max(active_user_count) as active_user_count_max, min(active_user_count) as active_user_count_min,
+        max(rx_bit) as rx_bit_max, min(rx_bit) as rx_bit_min,max(tx_bit) as
+        tx_bit_max, min(tx_bit) as tx_bit_min from realtime_stat where create_at <![CDATA[ >= ]]> #{beginAt}  and create_at <![CDATA[ < ]]> #{endAt}
+    </select>
+
+    <select id="getRealtimeStatList" resultType="com.et.hotspot.entity.RealtimeStat">
+        select * from realtime_stat where create_at <![CDATA[ >= ]]> #{beginAt}  and create_at <![CDATA[ < ]]> #{endAt}
+    </select>
+
+</mapper>

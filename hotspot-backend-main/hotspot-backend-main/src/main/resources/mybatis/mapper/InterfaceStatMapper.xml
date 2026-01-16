@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.et.hotspot.mapper.InterfaceStatMapper">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" parameterType="com.et.hotspot.entity.InterfaceStat">
+        insert into interface_stat (name, rx_byte, rx_packet, tx_byte, tx_packet,
+        fp_rx_byte, fp_rx_packet, fp_tx_byte, fp_tx_packet, tx_queue_drop, running,
+        last_link_up_time, last_link_down_time, link_downs, disabled, create_at)
+        values (#{name}, #{rxByte}, #{rxPacket}, #{txByte}, #{txPacket},
+        #{fpRxByte}, #{fpRxPacket}, #{fpTxByte}, #{fpTxPacket}, #{txQueueDrop}, #{running},
+        #{lastLinkUpTime}, #{lastLinkDownTime}, #{linkDowns}, #{disabled},
+        #{createAt, jdbcType=TIMESTAMP})
+    </insert>
+    <select id="getDailyStatList" resultType="com.et.hotspot.entity.InterfaceStat">
+        select * from interface_stat
+    </select>
+
+</mapper>

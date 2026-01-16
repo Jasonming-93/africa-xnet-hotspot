@@ -1,0 +1,12 @@
+*.log
+target/
+logs/
+node_modules/
+/dist
+.idea/
+.vscode/
+mvnw
+mvnw.cmd
+HELP.md
+.mvn/
+.gitattributes
